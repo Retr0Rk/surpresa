@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Feliz 1 Ano de Namoro, Meu Amor! 🌻❤️</title>
+  
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Playwrite+FR+Trad:wght@100..400&family=Caveat:wght@400..700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Playwrite+FR+Trad:wght@100..400&display=swap');
+
+    /* Fontes solicitadas */
+    .bbh-bogle-regular {
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .font-carta {
+      font-family: "Playwrite FR Trad", "Caveat", cursive;
+      font-weight: 400;
+      font-style: normal;
+      color: #000000;
+    }
+
+    :root {
+      --verde-amarelado: #61E03E;
+      --cor-carta: #000000;
+      --sombra-texto: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 25px rgba(97, 224, 62, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d0d0d;
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    /* Container de Telas (Single Page Application para NUNCA interromper a música) */
+    .app-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .tela {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tela.ativa {
+      opacity: 1;
+      pointer-events: all;
+      z-index: 10;
+      transform: scale(1);
+    }
+
+    .tela.saindo {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+
+    /* =========================================
+       TELA INICIAL
+       ========================================= */
+    #tela-inicial {
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url('Componentes/Fundo%20de%20girassol.jpg') center center / cover no-repeat;
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .inicio-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      animation: fadeInDown 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .titulo-principal {
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+      font-size: clamp(2.3rem, 5.8vw, 4.2rem);
+      line-height: 1.18;
+      color: var(--verde-amarelado);
+      text-shadow: var(--sombra-texto);
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .contador-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.68);
+      border: 1.5px solid var(--verde-amarelado);
+      color: var(--verde-amarelado);
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-family: "BBH Bogle", sans-serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      box-shadow: 0 0 20px rgba(97, 224, 62, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .subtitulo {
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      color: var(--verde-amarelado);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      font-weight: 400;
+      opacity: 0.95;
+      margin-top: -5px;
+    }
+
+    /* Botão com a imagem CartaParaSerAberta.jpg */
+    .envelope-btn-container {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      background: none;
+      border: none;
+      outline: none;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: clamp(240px, 40vw, 360px);
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75), 0 0 30px rgba(97, 224, 62, 0.35);
+      overflow: hidden;
+      animation: pulseEnvelope 3s infinite ease-in-out;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .envelope-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-btn-container:hover .envelope-wrapper,
+    .envelope-btn-container:focus .envelope-wrapper {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 40px rgba(97, 224, 62, 0.6);
+    }
+
+    .envelope-callout {
+      margin-top: 16px;
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+      font-size: clamp(0.98rem, 2.3vw, 1.25rem);
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 1.5px solid var(--verde-amarelado);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: floatBadge 2.4s ease-in-out infinite;
+      backdrop-filter: blur(8px);
+    }
+
+    /* =========================================
+       TELA DA CARTA
+       ========================================= */
+    #tela-carta {
+      background-color: #0b0907;
+    }
+
+    /* Fundo com colagem das 85 fotos */
+    .collage-background-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .collage-grid {
+      position: absolute;
+      top: -8%;
+      left: -8%;
+      width: 116%;
+      height: 116%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      grid-auto-rows: 140px;
+      grid-auto-flow: dense;
+      gap: 10px;
+      opacity: 0.76;
+      filter: saturate(0.95) contrast(1.05) brightness(0.85);
+      transform: rotate(-1deg) scale(1.02);
+      animation: gentleDrift 55s linear infinite alternate;
+      will-change: transform;
+    }
+
+    @media (max-width: 768px) {
+      .collage-grid {
+        grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+        grid-auto-rows: 110px;
+        grid-auto-flow: dense;
+        gap: 8px;
+      }
+    }
+
+    .collage-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      background-color: #1a1612;
+      transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .collage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .collage-item:hover {
+      transform: scale(1.15) rotate(0deg);
+      z-index: 6;
+      filter: brightness(1.2);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.85), 0 0 15px rgba(255, 215, 0, 0.45);
+    }
+
+    /* Fotos do casal juntos: Bem maiores no fundo (ocupam 2x2 células) e com destaque especial */
+    .collage-item.foto-destaque-juntos {
+      grid-column: span 2;
+      grid-row: span 2;
+      z-index: 4;
+      border: 2.5px solid rgba(255, 215, 0, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 215, 0, 0.45);
+      filter: saturate(1.15) brightness(1.05);
+    }
+
+    .collage-item.foto-destaque-juntos::after {
+      content: '❤️ Nós';
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #ffd700;
+      font-family: 'BBH Bogle', 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 215, 0, 0.65);
+      pointer-events: none;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .collage-item.foto-destaque-juntos:hover {
+      transform: scale(1.08) rotate(0deg);
+      z-index: 10;
+      filter: brightness(1.25);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.95), 0 0 35px rgba(255, 215, 0, 0.75);
+    }
+
+    /* Overlay escuro/quente para a carta se destacar perfeitamente */
+    .collage-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(16, 12, 8, 0.65) 0%, rgba(8, 6, 4, 0.9) 85%);
+      backdrop-filter: blur(2.5px);
+      z-index: 2;
+      transition: background 0.5s ease;
+    }
+
+    /* Conteúdo da Carta no Centro */
+    .carta-container-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+    }
+
+    /* A imagem da folha da carta com o texto dentro */
+    .carta-parchment {
+      position: relative;
+      /* Mantém rigorosamente a proporção original de 736 x 1104 para nunca distorcer */
+      width: min(92vw, 560px, calc(85vh * 736 / 1104));
+      aspect-ratio: 736 / 1104;
+      background: #fbf6f2 url('Componentes/Carta_onde_ter%C3%A1_o_texto.jpg') center center / 100% 100% no-repeat;
+      border-radius: 14px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95), 0 0 35px rgba(255, 204, 0, 0.25);
+      overflow: hidden;
+      border: 1px solid rgba(255, 230, 180, 0.4);
+      animation: unfoldCarta 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Área de texto rolável ESTRITAMENTE dentro do espaço em branco do papel */
+    /* Medidas calibradas com base nos desenhos: abaixo das estrelas/corações (23%) e acima do gatinho (33%) */
+    .carta-scroll-area {
+      position: absolute;
+      top: 23%;
+      bottom: 33%;
+      left: 8.5%;
+      right: 8.5%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 6px 10px 14px 10px;
+      color: var(--cor-carta);
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(90, 65, 30, 0.35) transparent;
+    }
+
+    /* Scrollbar personalizada e elegante */
+    .carta-scroll-area::-webkit-scrollbar {
+      width: 5px;
+    }
+    .carta-scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .carta-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(90, 65, 30, 0.35);
+      border-radius: 10px;
+    }
+    .carta-scroll-area::-webkit-scrollbar-thumb:hover {
+      background: rgba(90, 65, 30, 0.6);
+    }
+
+    /* Indicador sutil de rolagem para incentivar leitura até o final */
+    .scroll-hint {
+      position: absolute;
+      bottom: calc(33% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.94);
+      color: #222222;
+      padding: 3px 12px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 15;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .scroll-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Conteúdo e formatação do texto da carta */
+    .carta-text-content {
+      font-family: "Playwrite FR Trad", "Caveat", cursive;
+      font-size: clamp(0.82rem, 1.8vw, 1.05rem);
+      line-height: 1.72;
+      color: #000000;
+      text-align: left;
+    }
+
+    .carta-text-content p {
+      margin-bottom: 1.1em;
+      text-indent: 1.2em;
+    }
+
+    .carta-text-content p.greeting {
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      margin-bottom: 0.85em;
+      text-indent: 0;
+      color: #000000;
+    }
+
+    .carta-text-content p.highlight {
+      font-size: clamp(0.95rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      text-align: center;
+      margin: 1.3em 0;
+      text-indent: 0;
+      color: #000000;
+    }
+
+    .carta-text-content .signatures {
+      margin-top: 1.3em;
+      text-indent: 0;
+      line-height: 1.6;
+    }
+
+    .carta-text-content .signatures strong {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Barra Superior de Controles Flutuantes */
+    .top-bar-controls {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-controle {
+      background: rgba(0, 0, 0, 0.72);
+      border: 1.5px solid var(--verde-amarelado);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+    }
+
+    .btn-controle:hover {
+      background: rgba(97, 224, 62, 0.25);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(97, 224, 62, 0.4);
+    }
+
+    /* Equalizador animado da música */
+    .equalizer-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      width: 14px;
+    }
+
+    .eq-bar {
+      flex: 1;
+      background-color: var(--verde-amarelado);
+      border-radius: 2px;
+      animation: eqBounce 1s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+    .eq-bar:nth-child(2) { height: 95%; animation-delay: 0.3s; }
+    .eq-bar:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+
+    .music-paused .eq-bar {
+      animation: none;
+      height: 25% !important;
+    }
+
+    /* Botão Voltar para Tela Inicial */
+    .btn-voltar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      font-family: "BBH Bogle", "Montserrat", sans-serif;
+    }
+
+    .btn-voltar:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #ffffff;
+      transform: translateX(-3px);
+    }
+
+    /* Barra Inferior da Carta */
+    .bottom-bar-carta {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    /* Canvas para Pétalas de Girassol e Corações Flutuantes */
+    #particles-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Modal / Lightbox de Foto Ampliada */
+    #modal-foto {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 200;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.3s ease;
+    }
+
+    #modal-foto.aberto {
+      display: flex;
+    }
+
+    #modal-foto img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.85), 0 0 25px rgba(255, 215, 0, 0.35);
+      object-fit: contain;
+    }
+
+    .fechar-modal {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      font-size: 1.8rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .fechar-modal:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Animações */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseEnvelope {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(97, 224, 62, 0.3);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 38px rgba(97, 224, 62, 0.55);
+      }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes gentleDrift {
+      0% {
+        transform: rotate(-1deg) scale(1.02) translate(0, 0);
+      }
+      100% {
+        transform: rotate(1deg) scale(1.04) translate(-25px, -20px);
+      }
+    }
+
+    @keyframes unfoldCarta {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes eqBounce {
+      0% { height: 25%; }
+      100% { height: 100%; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsividade para Celulares */
+    @media (max-width: 600px) {
+      .inicio-content {
+        gap: 16px;
+      }
+      .envelope-wrapper {
+        width: 260px;
+      }
+      .envelope-callout {
+        font-size: 0.95rem;
+        padding: 9px 18px;
+      }
+      .carta-parchment {
+        width: min(92vw, calc(82vh * 736 / 1104));
+        border-radius: 12px;
+      }
+      .carta-text-content {
+        font-size: 0.82rem;
+        line-height: 1.68;
+      }
+      .carta-text-content p {
+        margin-bottom: 0.95em;
+      }
+      .btn-controle span.texto-btn,
+      .btn-voltar span.texto-btn {
+        display: none;
+      }
+      .btn-controle, .btn-voltar {
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ELEMENTOS DE ÁUDIO DE FUNDO CONTÍNUO (Instrumentalfundo.mp4) -->
+  <audio id="audioFundo" loop preload="auto" playsinline>
+    <source src="Componentes/Instrumentalfundo.mp4" type="audio/mp4">
+    <source src="Componentes/Instrumentalfundo.mp4" type="video/mp4">
+  </audio>
+
+  <!-- Fallback de vídeo para suporte universal de MP4 -->
+  <video id="videoAudioFundo" loop preload="auto" playsinline style="position:fixed; opacity:0.0001; pointer-events:none; width:1px; height:1px; z-index:-9999;">
+    <source src="Componentes/Instrumentalfundo.mp4" type="video/mp4">
+  </video>
+
+  <!-- CONTROLES SUPERIORES FLUTUANTES -->
+  <div class="top-bar-controls">
+    <button id="btnMusica" class="btn-controle" title="Ligar / Desligar música">
+      <div class="equalizer-bars" id="eqBars">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+      </div>
+      <span class="texto-btn" id="lblMusica">Nossa Música ❤️</span>
+    </button>
+  </div>
+
+  <!-- CANVAS DE EFEITOS (Pétalas de girassol e corações caindo suavemente) -->
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-container">
+    
+    <!-- ========================================================
+         TELA INICIAL (Fundo de Girassol + Carta para ser aberta)
+         ======================================================== -->
+    <section id="tela-inicial" class="tela ativa">
+      <div class="inicio-content">
+        <h1 class="titulo-principal bbh-bogle-regular">Feliz 1 Ano de Namoro, Meu Amor! 🌻</h1>
+        
+        <div class="contador-badge">
+          <span>✨ 1 ano e 4 dias de puro amor ✨</span>
+        </div>
+
+        <p class="subtitulo bbh-bogle-regular">
+          Você me faz o homem mais feliz do mundo
+        </p>
+
+        <!-- Botão com a imagem CartaParaSerAberta.jpg para navegar -->
+        <button id="btnAbrirCarta" class="envelope-btn-container" aria-label="Abrir a carta de 1 ano de namoro">
+          <div class="envelope-wrapper">
+            <img src="Componentes/CartaParaSerAberta.jpg" alt="Carta de Amor Fechada">
+          </div>
+          <div class="envelope-callout">
+            <span class="emoji">💌</span>
+            <span>Clique na cartinha para abrir nosso coração</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         TELA DA CARTA (Colagem de fotos ao fundo + Carta com Texto)
+         ======================================================== -->
+    <section id="tela-carta" class="tela">
+      
+      <!-- Botão Voltar para Início sem interromper a música -->
+      <button id="btnVoltarInicio" class="btn-voltar" title="Voltar à tela inicial">
+        <span>🌻</span>
+        <span class="texto-btn">Início</span>
+      </button>
+
+      <!-- Fundo com Colagem de Fotos -->
+      <div class="collage-background-wrapper">
+        <div class="collage-grid" id="collageGrid">
+          <!-- As 85 fotos da amada carregadas dinamicamente -->
+        </div>
+        <div class="collage-overlay"></div>
+      </div>
+
+      <!-- Container Central com a Carta e a Mensagem -->
+      <div class="carta-container-wrapper">
+        
+        <div class="carta-parchment" id="cartaParchment">
+          <div class="carta-scroll-area" id="cartaScroll">
+            <div class="carta-text-content font-carta">
+              <p class="greeting"><strong>Meu amor,</strong></p>
+
+              <p>Desculpe pelo atraso! Hoje estamos completando exatamente 1 ano e 4 dias ao seu lado, e quero agradecer por me fazer o homem mais feliz do mundo. Você me tornou a pessoa mais boba, mais feliz e mais confiante por ter você ao meu lado.</p>
+
+              <p>Desde o dia em que nos conhecemos, eu já sabia que queria algo com você. Por conta da distância, confesso que pensei que talvez fosse algo passageiro. Depois de tudo o que vivi no passado, de pessoas que me machucaram e me fizeram sentir usado, você chegou e foi completamente diferente. Você me ajudou a melhorar, a me tornar uma pessoa melhor, mais forte e mais responsável. Sou muito grato por tudo isso.</p>
+
+              <p>Depois de alguns meses, finalmente fui te ver pessoalmente, e foi ainda melhor do que eu imaginava. Seu cheiro, seu toque, seu beijo... Tudo em você me faz feliz e me traz uma sensação de paz e conforto que não consigo explicar. Tudo o que construímos e vivemos juntos significa absolutamente tudo para mim. Quero que você seja minha eterna namorada, minha noiva, minha esposa, a mulher com quem vou construir minha família e minha companheira para toda a vida.</p>
+
+              <p>Agora, sendo um pouquinho poético: os girassóis não representam nem 1% da sua beleza, meu amor. Amo seu cabelo, seu cheiro, seu jeito e cada pequeno detalhe que faz de você quem é. Às vezes, fico até sem jeito andando ao seu lado, porque tenho a mulher mais linda e incrível do mundo comigo. E não existe nada que eu queira mais do que continuar tendo você ao meu lado para sempre, meu amorzinho!</p>
+
+              <p>Obrigado por esse 1 ano e por cada momento que compartilhamos. Obrigado por tudo, de verdade! Agradeço a Deus todos os dias por ter colocado você na minha vida e por me permitir viver esse amor tão bonito ao seu lado.</p>
+
+              <p>Que esse seja apenas o primeiro de muitos anos que ainda vamos comemorar juntos. Quero continuar criando memórias, realizando sonhos, enfrentando dificuldades e compartilhando cada pedacinho da vida com você.</p>
+
+              <p class="highlight"><strong>Eu te amo mil milhões!</strong></p>
+
+              <div class="signatures">
+                <p>Beijos do seu doce de amendoim, do seu pretinho e do seu eterno amor,</p>
+                <p style="margin-top: 10px;"><strong>Retrô e Rikelme. ❤️</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indicador sutil de rolagem fixo na borda inferior da área de leitura -->
+          <div class="scroll-hint" id="scrollHint">
+            <span>Role para continuar lendo</span>
+            <span>👇</span>
+          </div>
+        </div>
+
+        <!-- Botão para admirar as fotos do fundo -->
+        <div class="bottom-bar-carta">
+          <button id="btnToggleGaleria" class="btn-controle">
+            <span id="iconeGaleria">🖼️</span>
+            <span id="textoGaleria">Ver Nossas Fotos</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL PARA VER FOTO EM TAMANHO REAL QUANDO CLICADA -->
+  <div id="modal-foto" role="dialog" aria-modal="true">
+    <button class="fechar-modal" id="fecharModalFoto">&times;</button>
+    <img id="imgModal" src="" alt="Nossa lembrança de amor">
+  </div>
+
+  <!-- SCRIPT DE INTERAÇÕES E ÁUDIO CONTÍNUO -->
+  <script>
+    // Todas as 85 fotos da pasta "Fotos da minha amada"
+    const fotosAmada = [
+      "WhatsApp Image 2026-11-28 at 17.37.48.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.49 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.49 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.49.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.50.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.51 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.51.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.52 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.52 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.52 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.52.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.53 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.53 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.53.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.54 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.54 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.54 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.54.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.55 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.55 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.55.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.56 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.56 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.56 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.56 (4).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.56.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.57 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.57.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.58.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.59 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.59 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.37.59.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.00.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.01 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.01 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.01.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.02 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.02 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.02.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.03.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.04 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.04 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.04.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.05 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.05 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.05.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.06 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.06 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.06 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.06 (4).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.06.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.07 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.07.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.08 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.08.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.09 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.09.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.10 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.10 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.10 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.10.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.11 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.11.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.12 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.12.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.13 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.13 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.13 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.13.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.14 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.14 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.14 (3).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.14.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.15 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.15 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.15.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.16.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.17.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.18 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.18 (2).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.18.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.20 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.20.jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.21 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 17.38.21.jpeg"
+    ];
+
+    // Fotos do casal juntos (pasta Fotos_juntos)
+    const fotosJuntos = [
+      "WhatsApp Image 2026-11-28 at 19.16.16.jpeg",
+      "WhatsApp Image 2026-11-28 at 19.16.17 (1).jpeg",
+      "WhatsApp Image 2026-11-28 at 19.16.17.jpeg"
+    ];
+
+    // Elementos do DOM
+    const telaInicial = document.getElementById('tela-inicial');
+    const telaCarta = document.getElementById('tela-carta');
+    const btnAbrirCarta = document.getElementById('btnAbrirCarta');
+    const btnVoltarInicio = document.getElementById('btnVoltarInicio');
+    const collageGrid = document.getElementById('collageGrid');
+    const audioFundo = document.getElementById('audioFundo');
+    const videoAudioFundo = document.getElementById('videoAudioFundo');
+    const btnMusica = document.getElementById('btnMusica');
+    const eqBars = document.getElementById('eqBars');
+    const lblMusica = document.getElementById('lblMusica');
+    const cartaParchment = document.getElementById('cartaParchment');
+    const cartaScroll = document.getElementById('cartaScroll');
+    const scrollHint = document.getElementById('scrollHint');
+    const btnToggleGaleria = document.getElementById('btnToggleGaleria');
+    const modalFoto = document.getElementById('modal-foto');
+    const imgModal = document.getElementById('imgModal');
+    const fecharModalFoto = document.getElementById('fecharModalFoto');
+
+    let musicaTocando = false;
+    let modoGaleriaAtivo = false;
+
+    // Gerar colagem de fotos no fundo com destaque muito maior para fotos_juntos
+    function montarColagem() {
+      const fragment = document.createDocumentFragment();
+      
+      // Criar lista combinada garantindo que as fotos de vocês juntos
+      // apareçam bem maiores (2x2 no grid) e distribuídas visivelmente ao redor da carta
+      const listaFinal = [];
+      let indexJuntos = 0;
+      const totalAparicoesJuntos = 10;
+
+      fotosAmada.forEach((foto, i) => {
+        // A cada 8 fotos normais (e também no início), insere uma foto de vocês juntos bem grande
+        if (i % 8 === 0 && indexJuntos < totalAparicoesJuntos) {
+          const fotoJuntoEscolhida = fotosJuntos[indexJuntos % fotosJuntos.length];
+          listaFinal.push({ tipo: 'juntos', arquivo: fotoJuntoEscolhida });
+          indexJuntos++;
+        }
+        listaFinal.push({ tipo: 'amada', arquivo: foto });
+      });
+
+      listaFinal.forEach(itemInfo => {
+        const item = document.createElement('div');
+        const ehJuntos = itemInfo.tipo === 'juntos';
+        item.className = 'collage-item' + (ehJuntos ? ' foto-destaque-juntos' : '');
+        
+        const img = document.createElement('img');
+        const caminho = ehJuntos 
+          ? 'Fotos_juntos/' + encodeURIComponent(itemInfo.arquivo)
+          : 'Fotos da minha amada/' + encodeURIComponent(itemInfo.arquivo);
+        
+        img.src = caminho;
+        img.alt = ehJuntos ? 'Nós dois juntinhos ❤️' : 'Minha amada';
+        img.loading = 'lazy';
+        
+        item.appendChild(img);
+
+        // Ao clicar em qualquer foto do fundo, abre em tamanho real
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          abrirModalFoto(img.src);
+        });
+
+        fragment.appendChild(item);
+      });
+      collageGrid.appendChild(fragment);
+    }
+
+    montarColagem();
+
+    // Sistema de Música Infalível e Ininterrupto
+    function iniciarMusica() {
+      if (musicaTocando) return;
+      audioFundo.volume = 0.85;
+      videoAudioFundo.volume = 0.85;
+
+      const promessaAudio = audioFundo.play();
+      if (promessaAudio !== undefined) {
+        promessaAudio.then(() => {
+          musicaTocando = true;
+          atualizarUIMusica(true);
+        }).catch(() => {
+          // Fallback para elemento de vídeo caso a tag áudio seja restrita
+          videoAudioFundo.play().then(() => {
+            musicaTocando = true;
+            atualizarUIMusica(true);
+          }).catch(err => {
+            console.log('Interação do usuário necessária para áudio.', err);
+          });
+        });
+      }
+    }
+
+    function pausarMusica() {
+      audioFundo.pause();
+      videoAudioFundo.pause();
+      musicaTocando = false;
+      atualizarUIMusica(false);
+    }
+
+    function alternarMusica() {
+      if (musicaTocando) {
+        pausarMusica();
+      } else {
+        iniciarMusica();
+      }
+    }
+
+    function atualizarUIMusica(tocando) {
+      if (tocando) {
+        eqBars.classList.remove('music-paused');
+        lblMusica.textContent = 'Tocando ❤️';
+      } else {
+        eqBars.classList.add('music-paused');
+        lblMusica.textContent = 'Pausado 🔇';
+      }
+    }
+
+    btnMusica.addEventListener('click', (e) => {
+      e.stopPropagation();
+      alternarMusica();
+    });
+
+    // Iniciar áudio em qualquer interação do usuário
+    document.addEventListener('click', function tocarPrimeiraVez() {
+      if (!musicaTocando) {
+        iniciarMusica();
+      }
+    });
+
+    // Navegação fluida para a tela da carta mantendo a música tocando
+    btnAbrirCarta.addEventListener('click', () => {
+      iniciarMusica();
+
+      telaInicial.classList.add('saindo');
+      setTimeout(() => {
+        telaInicial.classList.remove('ativa', 'saindo');
+        telaCarta.classList.add('ativa');
+      }, 400);
+    });
+
+    // Botão Voltar para Início
+    btnVoltarInicio.addEventListener('click', () => {
+      telaCarta.classList.remove('ativa');
+      telaInicial.classList.add('ativa');
+    });
+
+    // Ocultar indicador de rolagem quando a pessoa rolar a carta
+    cartaScroll.addEventListener('scroll', () => {
+      if (cartaScroll.scrollTop > 40) {
+        scrollHint.classList.add('hidden');
+      } else {
+        scrollHint.classList.remove('hidden');
+      }
+    });
+
+    // Alternar foco entre a Carta e a Colagem de Fotos
+    btnToggleGaleria.addEventListener('click', () => {
+      modoGaleriaAtivo = !modoGaleriaAtivo;
+      const overlay = document.querySelector('.collage-overlay');
+      if (modoGaleriaAtivo) {
+        cartaParchment.style.opacity = '0.06';
+        cartaParchment.style.transform = 'scale(0.96)';
+        cartaParchment.style.pointerEvents = 'none';
+        overlay.style.background = 'rgba(0, 0, 0, 0.2)';
+        document.getElementById('iconeGaleria').textContent = '💌';
+        document.getElementById('textoGaleria').textContent = 'Ler Cartinha';
+      } else {
+        cartaParchment.style.opacity = '1';
+        cartaParchment.style.transform = 'scale(1)';
+        cartaParchment.style.pointerEvents = 'all';
+        overlay.style.background = 'radial-gradient(circle at center, rgba(16, 12, 8, 0.65) 0%, rgba(8, 6, 4, 0.9) 85%)';
+        document.getElementById('iconeGaleria').textContent = '🖼️';
+        document.getElementById('textoGaleria').textContent = 'Ver Nossas Fotos';
+      }
+    });
+
+    // Modal para visualização de fotos
+    function abrirModalFoto(src) {
+      imgModal.src = src;
+      modalFoto.classList.add('aberto');
+    }
+
+    function fecharModal() {
+      modalFoto.classList.remove('aberto');
+      imgModal.src = '';
+    }
+
+    fecharModalFoto.addEventListener('click', fecharModal);
+    modalFoto.addEventListener('click', (e) => {
+      if (e.target === modalFoto) fecharModal();
+    });
+
+    // ========================================================
+    // ANIMAÇÃO DE PÉTALAS DE GIRASSOL E CORAÇÕES
+    // ========================================================
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const numParticulas = 32;
+    const particulas = [];
+
+    class Particula {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(primeiraVez = false) {
+        this.x = Math.random() * width;
+        this.y = primeiraVez ? Math.random() * height : -30;
+        this.size = Math.random() * 13 + 10;
+        this.speedY = Math.random() * 1.1 + 0.8;
+        this.speedX = Math.sin(Math.random() * Math.PI * 2) * 0.75;
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = (Math.random() - 0.5) * 1.4;
+        this.tipo = Math.random() > 0.45 ? 'petala' : 'coracao';
+        this.opacity = Math.random() * 0.5 + 0.45;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.y * 0.015) * 0.85 + this.speedX;
+        this.rotation += this.rotSpeed;
+
+        if (this.y > height + 40 || this.x < -40 || this.x > width + 40) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.globalAlpha = this.opacity;
+
+        if (this.tipo === 'petala') {
+          // Pétala de girassol dourada
+          ctx.beginPath();
+          ctx.fillStyle = '#f5c518';
+          ctx.ellipse(0, 0, this.size * 0.5, this.size * 1.15, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.fillStyle = '#e69500';
+          ctx.ellipse(0, 0, this.size * 0.22, this.size * 0.85, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Coração romântico suave
+          ctx.beginPath();
+          ctx.fillStyle = '#ff3366';
+          const r = this.size * 0.35;
+          ctx.moveTo(0, r);
+          ctx.bezierCurveTo(-r, -r * 0.6, -r * 1.5, r * 0.4, 0, r * 1.8);
+          ctx.bezierCurveTo(r * 1.5, r * 0.4, r, -r * 0.6, 0, r);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < numParticulas; i++) {
+      particulas.push(new Particula());
+    }
+
+    function animarParticulas() {
+      ctx.clearRect(0, 0, width, height);
+      particulas.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animarParticulas);
+    }
+    animarParticulas();
+
+    // Toque especial: mini corações flutuantes ao clicar
+    document.addEventListener('click', (e) => {
+      criarMiniCoracao(e.clientX, e.clientY);
+    });
+
+    function criarMiniCoracao(x, y) {
+      const heart = document.createElement('div');
+      heart.textContent = '💛';
+      heart.style.position = 'fixed';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      heart.style.fontSize = '20px';
+      heart.style.pointerEvents = 'none';
+      heart.style.zIndex = '999';
+      heart.style.transform = 'translate(-50%, -50%) scale(0.6)';
+      heart.style.transition = 'all 0.9s cubic-bezier(0.25, 1, 0.5, 1)';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.style.transform = 'translate(-50%, -75px) scale(1.35)';
+        heart.style.opacity = '0';
+      }, 20);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 950);
+    }
+  </script>
+</body>
+</html>
