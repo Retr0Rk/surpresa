@@ -1,6 +1,6 @@
 # 🌻 1 Ano de Namoro - Surpresa para o Meu Amorzinho ❤️
 
-Um site romântico e interativo criado especialmente para comemorar **1 ano e 4 dias de namoro** ao lado da mulher mais especial do mundo.
+Um site romântico e interativo criado especialmente para comemorar **1 ano e 5 dias de namoro** ao lado da mulher mais especial do mundo.
 
 ---
 
